@@ -35,6 +35,7 @@ class Settings:
     job_workers: int = 2                        # concurrent bill analyses in this process
     stale_job_minutes: int = 10                 # a "processing" bill older than this is marked failed
     enable_docs: bool = False
+    demo_mode: bool = False                     # no model needed: health reports ready, sample bills answer from stats
     cookie_name: str = "bd_session"
 
     @property
@@ -60,4 +61,5 @@ class Settings:
             job_workers=int(os.getenv("JOB_WORKERS", "2")),
             stale_job_minutes=int(os.getenv("STALE_JOB_MINUTES", "10")),
             enable_docs=_bool("ENABLE_DOCS", env != "production"),
+            demo_mode=_bool("DEMO_MODE", False),
         )

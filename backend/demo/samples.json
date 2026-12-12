@@ -1,0 +1,894 @@
+[
+ {
+  "filename": "Sample_IESCO_0004.jpg",
+  "image": "IESCO_0004.jpg",
+  "level1": {
+   "provider": "IESCO",
+   "tariff": "A-1A(01)",
+   "sanctioned_load_kw": 3,
+   "bill_month": "2026-09",
+   "reading_date": "2026-09-25",
+   "issue_date": "2026-09-26",
+   "due_date": "2026-10-08",
+   "previous_reading": 9301,
+   "current_reading": 9459,
+   "units_consumed": 158,
+   "charges": [
+    {
+     "type": "energy",
+     "amount": 6102
+    },
+    {
+     "type": "subsidy",
+     "amount": -3332
+    }
+   ],
+   "total_charges": 2770,
+   "taxes": [],
+   "total_taxes": 498,
+   "current_bill": 3267,
+   "arrears": 0,
+   "payable_within_due_date": 3535,
+   "payable_after_due_date": 3812
+  },
+  "issues": [],
+  "context": {
+   "usage_history": [
+    {
+     "month": "2025-09",
+     "units": 20
+    },
+    {
+     "month": "2025-10",
+     "units": 163
+    },
+    {
+     "month": "2025-11",
+     "units": 148
+    },
+    {
+     "month": "2025-12",
+     "units": 102
+    },
+    {
+     "month": "2026-01",
+     "units": 105
+    },
+    {
+     "month": "2026-02",
+     "units": 116
+    },
+    {
+     "month": "2026-03",
+     "units": 104
+    },
+    {
+     "month": "2026-04",
+     "units": 133
+    },
+    {
+     "month": "2026-05",
+     "units": 176
+    },
+    {
+     "month": "2026-06",
+     "units": 197
+    },
+    {
+     "month": "2026-07",
+     "units": 110
+    },
+    {
+     "month": "2026-08",
+     "units": 47
+    }
+   ],
+   "billing_history": [
+    {
+     "month": "2025-09",
+     "billed_amount": 215,
+     "payment": 215
+    },
+    {
+     "month": "2025-10",
+     "billed_amount": 1930,
+     "payment": 1930
+    },
+    {
+     "month": "2025-11",
+     "billed_amount": 1971,
+     "payment": 1971
+    },
+    {
+     "month": "2025-12",
+     "billed_amount": 1357,
+     "payment": 1357
+    },
+    {
+     "month": "2026-01",
+     "billed_amount": 1415,
+     "payment": 1415
+    },
+    {
+     "month": "2026-02",
+     "billed_amount": 2016,
+     "payment": 2016
+    },
+    {
+     "month": "2026-03",
+     "billed_amount": 2665,
+     "payment": 2665
+    },
+    {
+     "month": "2026-04",
+     "billed_amount": 3130,
+     "payment": 3130
+    },
+    {
+     "month": "2026-05",
+     "billed_amount": 3634,
+     "payment": 3634
+    },
+    {
+     "month": "2026-06",
+     "billed_amount": 894,
+     "payment": 3600
+    },
+    {
+     "month": "2026-07",
+     "billed_amount": 566,
+     "payment": 0
+    },
+    {
+     "month": "2026-08",
+     "billed_amount": 3198,
+     "payment": 3198
+    }
+   ],
+   "current_month_in_history": null,
+   "messages": null
+  },
+  "stats": {
+   "ranked_charge_and_tax_lines": [
+    {
+     "label": "energy charges",
+     "amount": 6102
+    },
+    {
+     "label": "taxes (combined)",
+     "amount": 498
+    }
+   ],
+   "current_month": "2026-09",
+   "current_units": 158,
+   "history_months_excluding_current": 12,
+   "history_includes_current_month_row": false,
+   "previous_months_units": {
+    "2025-09": 20,
+    "2025-10": 163,
+    "2025-11": 148,
+    "2025-12": 102,
+    "2026-01": 105,
+    "2026-02": 116,
+    "2026-03": 104,
+    "2026-04": 133,
+    "2026-05": 176,
+    "2026-06": 197,
+    "2026-07": 110,
+    "2026-08": 47
+   },
+   "avg_excluding_current": 118.42,
+   "count_above_200_excluding_current": 0,
+   "months_above_200": [],
+   "highest_month": {
+    "month": "2026-06",
+    "units": 197
+   },
+   "lowest_month": {
+    "month": "2025-09",
+    "units": 20
+   },
+   "has_negative_values": false,
+   "previous_month": {
+    "month": "2026-08",
+    "units": 47
+   },
+   "avg_including_current": 121.46,
+   "count_above_200_including_current": 0,
+   "months_including_current": 13,
+   "difference_vs_previous_month": 111,
+   "pct_change_vs_previous_month": 236.2,
+   "summer_jun_aug_previous_months": {
+    "total": 354,
+    "months_used": [
+     "2026-06",
+     "2026-07",
+     "2026-08"
+    ]
+   },
+   "winter_dec_feb_previous_months": {
+    "total": 323,
+    "months_used": [
+     "2025-12",
+     "2026-01",
+     "2026-02"
+    ]
+   },
+   "summer_minus_winter_previous_months": 31,
+   "summer_jun_aug_including_current": {
+    "total": 354,
+    "months_used": [
+     "2026-06",
+     "2026-07",
+     "2026-08"
+    ]
+   },
+   "winter_dec_feb_including_current": {
+    "total": 323,
+    "months_used": [
+     "2025-12",
+     "2026-01",
+     "2026-02"
+    ]
+   },
+   "summer_minus_winter_including_current": 31,
+   "last_three_months": [
+    {
+     "month": "2026-07",
+     "units": 110
+    },
+    {
+     "month": "2026-08",
+     "units": 47
+    },
+    {
+     "month": "2026-09",
+     "units": 158
+    }
+   ],
+   "last_three_steps": [
+    "2026-07 -> 2026-08: down 63 units",
+    "2026-08 -> 2026-09: up 111 units"
+   ],
+   "same_month_last_year": {
+    "month": "2025-09",
+    "units": 20
+   },
+   "difference_vs_same_month_last_year": 138,
+   "forecast_next_month_estimates": {
+    "average_of_previous_months": 118.42,
+    "average_of_last_three_months": 105.0,
+    "same_month_last_year_for_next_month": {
+     "month": "2025-10",
+     "units": 163
+    }
+   },
+   "billing_history_months_listed": 12,
+   "months_fully_paid": [
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-08"
+   ],
+   "months_with_no_payment_recorded": [
+    "2026-07"
+   ],
+   "months_paid_less_than_billed": [],
+   "average_billed_amount": 1915.92,
+   "total_billed_amount": 22991,
+   "average_billed_amount_including_current_bill": 2019.85,
+   "months_in_that_average": 13,
+   "previous_month_billed_amount": {
+    "month": "2026-08",
+    "units": 47,
+    "billed_amount": 3198
+   },
+   "late_payment_extra": 277,
+   "tax_pct_of_current_bill": 15.24
+  }
+ },
+ {
+  "filename": "Sample_KESC_0004.jpg",
+  "image": "KESC_0004.jpg",
+  "level1": {
+   "provider": "KE",
+   "tariff": "A1-R",
+   "sanctioned_load_kw": 10,
+   "bill_month": "2026-06",
+   "reading_date": "2026-06-25",
+   "issue_date": "2026-06-29",
+   "due_date": "2026-07-13",
+   "previous_reading": 1163.29,
+   "current_reading": 1923.73,
+   "units_consumed": 901,
+   "charges": [
+    {
+     "type": "fixed",
+     "amount": 3375
+    },
+    {
+     "type": "energy",
+     "amount": 26257.99
+    },
+    {
+     "type": "energy",
+     "amount": 6582.43
+    },
+    {
+     "type": "quarterly_adjustment",
+     "amount": -1442.74
+    },
+    {
+     "type": "quarterly_adjustment",
+     "amount": 61.1
+    },
+    {
+     "type": "fpa",
+     "amount": 354.19
+    },
+    {
+     "type": "surcharge",
+     "amount": 2910.04
+    }
+   ],
+   "total_charges": 38098.01,
+   "taxes": [
+    {
+     "type": "electricity_duty",
+     "amount": 520.85
+    },
+    {
+     "type": "gst",
+     "amount": 6951.39
+    }
+   ],
+   "total_taxes": 7472.24,
+   "current_bill": 45570.25,
+   "arrears": -91877.02,
+   "payable_within_due_date": 0,
+   "payable_after_due_date": 0
+  },
+  "issues": [
+   {
+    "level": "warning",
+    "code": "readings",
+    "message": "Meter readings differ by 760.44 but 901 units are billed (normal for multi-register or net-metered bills)."
+   }
+  ],
+  "context": {
+   "usage_history": [
+    {
+     "month": "2025-06",
+     "units": 943
+    },
+    {
+     "month": "2025-07",
+     "units": 637
+    },
+    {
+     "month": "2025-08",
+     "units": 665
+    },
+    {
+     "month": "2025-09",
+     "units": 555
+    },
+    {
+     "month": "2025-10",
+     "units": 522
+    },
+    {
+     "month": "2025-11",
+     "units": 143
+    },
+    {
+     "month": "2025-12",
+     "units": 121
+    },
+    {
+     "month": "2026-01",
+     "units": 114
+    },
+    {
+     "month": "2026-02",
+     "units": 131
+    },
+    {
+     "month": "2026-03",
+     "units": 187
+    },
+    {
+     "month": "2026-04",
+     "units": 298
+    },
+    {
+     "month": "2026-05",
+     "units": 599
+    },
+    {
+     "month": "2026-06",
+     "units": 901
+    }
+   ],
+   "billing_history": [
+    {
+     "month": "2026-03",
+     "billed_amount": 13564.05,
+     "payment": 29351
+    },
+    {
+     "month": "2026-04",
+     "billed_amount": 18957.94,
+     "payment": 27914
+    },
+    {
+     "month": "2026-05",
+     "billed_amount": 32842.35,
+     "payment": 3531
+    }
+   ],
+   "current_month_in_history": "2026-06",
+   "messages": "FCA of XWDISCOs is also being charged to KE consumers as part of Uniform FCA starting from the month of Jun 25."
+  },
+  "stats": {
+   "ranked_charge_and_tax_lines": [
+    {
+     "label": "energy charges",
+     "amount": 26257.99
+    },
+    {
+     "label": "energy charges",
+     "amount": 6582.43
+    },
+    {
+     "label": "fixed charges",
+     "amount": 3375
+    },
+    {
+     "label": "surcharge charges",
+     "amount": 2910.04
+    },
+    {
+     "label": "fpa charges",
+     "amount": 354.19
+    },
+    {
+     "label": "quarterly_adjustment charges",
+     "amount": 61.1
+    }
+   ],
+   "current_month": "2026-06",
+   "current_units": 901,
+   "history_months_excluding_current": 12,
+   "history_includes_current_month_row": true,
+   "previous_months_units": {
+    "2025-06": 943,
+    "2025-07": 637,
+    "2025-08": 665,
+    "2025-09": 555,
+    "2025-10": 522,
+    "2025-11": 143,
+    "2025-12": 121,
+    "2026-01": 114,
+    "2026-02": 131,
+    "2026-03": 187,
+    "2026-04": 298,
+    "2026-05": 599
+   },
+   "avg_excluding_current": 409.58,
+   "count_above_200_excluding_current": 7,
+   "months_above_200": [
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2026-04",
+    "2026-05"
+   ],
+   "highest_month": {
+    "month": "2025-06",
+    "units": 943
+   },
+   "lowest_month": {
+    "month": "2026-01",
+    "units": 114
+   },
+   "has_negative_values": false,
+   "previous_month": {
+    "month": "2026-05",
+    "units": 599
+   },
+   "avg_including_current": 447.38,
+   "count_above_200_including_current": 8,
+   "months_including_current": 13,
+   "difference_vs_previous_month": 302,
+   "pct_change_vs_previous_month": 50.4,
+   "summer_jun_aug_previous_months": {
+    "total": 2245,
+    "months_used": [
+     "2025-06",
+     "2025-07",
+     "2025-08"
+    ]
+   },
+   "winter_dec_feb_previous_months": {
+    "total": 366,
+    "months_used": [
+     "2025-12",
+     "2026-01",
+     "2026-02"
+    ]
+   },
+   "summer_minus_winter_previous_months": 1879,
+   "summer_jun_aug_including_current": {
+    "total": 3146,
+    "months_used": [
+     "2025-06",
+     "2025-07",
+     "2025-08",
+     "2026-06"
+    ]
+   },
+   "winter_dec_feb_including_current": {
+    "total": 366,
+    "months_used": [
+     "2025-12",
+     "2026-01",
+     "2026-02"
+    ]
+   },
+   "summer_minus_winter_including_current": 2780,
+   "last_three_months": [
+    {
+     "month": "2026-04",
+     "units": 298
+    },
+    {
+     "month": "2026-05",
+     "units": 599
+    },
+    {
+     "month": "2026-06",
+     "units": 901
+    }
+   ],
+   "last_three_steps": [
+    "2026-04 -> 2026-05: up 301 units",
+    "2026-05 -> 2026-06: up 302 units"
+   ],
+   "same_month_last_year": {
+    "month": "2025-06",
+    "units": 943
+   },
+   "difference_vs_same_month_last_year": -42,
+   "forecast_next_month_estimates": {
+    "average_of_previous_months": 409.58,
+    "average_of_last_three_months": 599.33,
+    "same_month_last_year_for_next_month": {
+     "month": "2025-07",
+     "units": 637
+    }
+   },
+   "billing_history_months_listed": 3,
+   "months_fully_paid": [
+    "2026-03",
+    "2026-04"
+   ],
+   "months_with_no_payment_recorded": [],
+   "months_paid_less_than_billed": [
+    "2026-05"
+   ],
+   "average_billed_amount": 21788.11,
+   "total_billed_amount": 65364.34,
+   "average_billed_amount_including_current_bill": 27733.65,
+   "months_in_that_average": 4,
+   "previous_month_billed_amount": {
+    "month": "2026-05",
+    "units": 599,
+    "billed_amount": 32842.35
+   },
+   "late_payment_extra": 0,
+   "tax_pct_of_current_bill": 16.4
+  }
+ },
+ {
+  "filename": "Sample_KESC_0008.jpg",
+  "image": "KESC_0008.jpg",
+  "level1": {
+   "provider": "KE",
+   "tariff": "A1-R",
+   "sanctioned_load_kw": 3,
+   "bill_month": "2026-04",
+   "reading_date": "2026-04-03",
+   "issue_date": "2026-04-07",
+   "due_date": "2026-04-21",
+   "previous_reading": 8819,
+   "current_reading": 8970,
+   "units_consumed": 151,
+   "charges": [
+    {
+     "type": "fixed",
+     "amount": 900
+    },
+    {
+     "type": "energy",
+     "amount": 1054
+    },
+    {
+     "type": "energy",
+     "amount": 663.51
+    },
+    {
+     "type": "quarterly_adjustment",
+     "amount": 52.91
+    },
+    {
+     "type": "fpa",
+     "amount": 125.27
+    },
+    {
+     "type": "surcharge",
+     "amount": 64.93
+    }
+   ],
+   "total_charges": 2860.62,
+   "taxes": [
+    {
+     "type": "electricity_duty",
+     "amount": 29.41
+    },
+    {
+     "type": "gst",
+     "amount": 520.21
+    },
+    {
+     "type": "municipal_tax",
+     "amount": 20
+    }
+   ],
+   "total_taxes": 569.62,
+   "current_bill": 3430.24,
+   "arrears": -0.53,
+   "payable_within_due_date": 3430,
+   "payable_after_due_date": 3716
+  },
+  "issues": [],
+  "context": {
+   "usage_history": [
+    {
+     "month": "2025-04",
+     "units": 141
+    },
+    {
+     "month": "2025-05",
+     "units": 138
+    },
+    {
+     "month": "2025-06",
+     "units": 197
+    },
+    {
+     "month": "2025-07",
+     "units": 239
+    },
+    {
+     "month": "2025-08",
+     "units": 203
+    },
+    {
+     "month": "2025-09",
+     "units": 176
+    },
+    {
+     "month": "2025-10",
+     "units": 173
+    },
+    {
+     "month": "2025-11",
+     "units": 187
+    },
+    {
+     "month": "2025-12",
+     "units": 124
+    },
+    {
+     "month": "2026-01",
+     "units": 96
+    },
+    {
+     "month": "2026-02",
+     "units": 88
+    },
+    {
+     "month": "2026-03",
+     "units": 115
+    },
+    {
+     "month": "2026-04",
+     "units": 151
+    }
+   ],
+   "billing_history": [
+    {
+     "month": "2026-01",
+     "billed_amount": 2780.55,
+     "payment": 2780
+    },
+    {
+     "month": "2026-02",
+     "billed_amount": 2782.51,
+     "payment": 2783
+    },
+    {
+     "month": "2026-03",
+     "billed_amount": 2577.31,
+     "payment": 2577
+    }
+   ],
+   "current_month_in_history": "2026-04",
+   "messages": "FCA of XWDISCOs is also being charged to KE consumers as part of Uniform FCA starting from the month of Jun 25."
+  },
+  "stats": {
+   "ranked_charge_and_tax_lines": [
+    {
+     "label": "energy charges",
+     "amount": 1054
+    },
+    {
+     "label": "fixed charges",
+     "amount": 900
+    },
+    {
+     "label": "energy charges",
+     "amount": 663.51
+    },
+    {
+     "label": "fpa charges",
+     "amount": 125.27
+    },
+    {
+     "label": "surcharge charges",
+     "amount": 64.93
+    },
+    {
+     "label": "quarterly_adjustment charges",
+     "amount": 52.91
+    }
+   ],
+   "current_month": "2026-04",
+   "current_units": 151,
+   "history_months_excluding_current": 12,
+   "history_includes_current_month_row": true,
+   "previous_months_units": {
+    "2025-04": 141,
+    "2025-05": 138,
+    "2025-06": 197,
+    "2025-07": 239,
+    "2025-08": 203,
+    "2025-09": 176,
+    "2025-10": 173,
+    "2025-11": 187,
+    "2025-12": 124,
+    "2026-01": 96,
+    "2026-02": 88,
+    "2026-03": 115
+   },
+   "avg_excluding_current": 156.42,
+   "count_above_200_excluding_current": 2,
+   "months_above_200": [
+    "2025-07",
+    "2025-08"
+   ],
+   "highest_month": {
+    "month": "2025-07",
+    "units": 239
+   },
+   "lowest_month": {
+    "month": "2026-02",
+    "units": 88
+   },
+   "has_negative_values": false,
+   "previous_month": {
+    "month": "2026-03",
+    "units": 115
+   },
+   "avg_including_current": 156.0,
+   "count_above_200_including_current": 2,
+   "months_including_current": 13,
+   "difference_vs_previous_month": 36,
+   "pct_change_vs_previous_month": 31.3,
+   "summer_jun_aug_previous_months": {
+    "total": 639,
+    "months_used": [
+     "2025-06",
+     "2025-07",
+     "2025-08"
+    ]
+   },
+   "winter_dec_feb_previous_months": {
+    "total": 308,
+    "months_used": [
+     "2025-12",
+     "2026-01",
+     "2026-02"
+    ]
+   },
+   "summer_minus_winter_previous_months": 331,
+   "summer_jun_aug_including_current": {
+    "total": 639,
+    "months_used": [
+     "2025-06",
+     "2025-07",
+     "2025-08"
+    ]
+   },
+   "winter_dec_feb_including_current": {
+    "total": 308,
+    "months_used": [
+     "2025-12",
+     "2026-01",
+     "2026-02"
+    ]
+   },
+   "summer_minus_winter_including_current": 331,
+   "last_three_months": [
+    {
+     "month": "2026-02",
+     "units": 88
+    },
+    {
+     "month": "2026-03",
+     "units": 115
+    },
+    {
+     "month": "2026-04",
+     "units": 151
+    }
+   ],
+   "last_three_steps": [
+    "2026-02 -> 2026-03: up 27 units",
+    "2026-03 -> 2026-04: up 36 units"
+   ],
+   "same_month_last_year": {
+    "month": "2025-04",
+    "units": 141
+   },
+   "difference_vs_same_month_last_year": 10,
+   "forecast_next_month_estimates": {
+    "average_of_previous_months": 156.42,
+    "average_of_last_three_months": 118.0,
+    "same_month_last_year_for_next_month": {
+     "month": "2025-05",
+     "units": 138
+    }
+   },
+   "billing_history_months_listed": 3,
+   "months_fully_paid": [
+    "2026-01",
+    "2026-02",
+    "2026-03"
+   ],
+   "months_with_no_payment_recorded": [],
+   "months_paid_less_than_billed": [],
+   "average_billed_amount": 2713.46,
+   "total_billed_amount": 8140.37,
+   "average_billed_amount_including_current_bill": 2892.65,
+   "months_in_that_average": 4,
+   "previous_month_billed_amount": {
+    "month": "2026-03",
+    "units": 115,
+    "billed_amount": 2577.31
+   },
+   "late_payment_extra": 286,
+   "tax_pct_of_current_bill": 16.61
+  }
+ }
+]

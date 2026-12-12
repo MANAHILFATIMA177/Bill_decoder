@@ -13,6 +13,8 @@ export function AskPanel({ billId, history, suggestions, onAnswered }: Props) {
   const [text, setText] = useState("");
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [sugOpen, setSugOpen] = useState(true);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -34,6 +36,10 @@ export function AskPanel({ billId, history, suggestions, onAnswered }: Props) {
     }
   }
 
+  async function copy(qa: QA) {
+    try { await navigator.clipboard.writeText(`${qa.question}\n\n${qa.answer}`); setCopiedId(qa.id); setTimeout(() => setCopiedId(null), 1500); } catch { /* clipboard blocked */ }
+  }
+
   const asked = new Set(history.map((h) => h.question));
   const open = suggestions.filter((s) => !asked.has(s));
 
@@ -47,6 +53,7 @@ export function AskPanel({ billId, history, suggestions, onAnswered }: Props) {
           <article key={h.id} className="qa">
             <p className="q">{h.question}</p>
             <p className="a prewrap">{h.answer}</p>
+            <button className="link-btn" onClick={() => copy(h)}>{copiedId === h.id ? "Copied" : "Copy"}</button>
           </article>
         ))}
         {pending && (
@@ -67,15 +74,16 @@ export function AskPanel({ billId, history, suggestions, onAnswered }: Props) {
                   onChange={(e) => setText(e.target.value)}
                   onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); void submit(text); } }} />
         <button className="btn primary" type="submit" disabled={!!pending || text.trim().length < 3}>Ask</button>
+        <p className="muted small hint">Enter to send, Shift+Enter for a new line. Tap a suggestion to ask it straight away.</p>
       </form>
 
       {open.length > 0 && (
-        <details className="suggest" open={history.length === 0}>
+        <details className="suggest" open={sugOpen} onToggle={(e) => setSugOpen(e.currentTarget.open)}>
           <summary>Questions to try</summary>
           <ul>
             {open.map((s) => (
               <li key={s}><button type="button" className="chip" disabled={!!pending}
-                                  onClick={() => { setText(s); inputRef.current?.focus(); }}>{s}</button></li>
+                                  onClick={() => void submit(s)}>{s}</button></li>
             ))}
           </ul>
         </details>

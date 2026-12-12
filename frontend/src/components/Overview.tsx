@@ -1,5 +1,6 @@
 import { PROVIDER_NAMES } from "../format";
 import type { DoneBill } from "../types";
+import { Insights } from "./Insights";
 import { Ledger } from "./Ledger";
 import { MoneyTape } from "./MoneyTape";
 import { Odometer } from "./Odometer";
@@ -21,6 +22,7 @@ export function Overview({ bill }: { bill: DoneBill }) {
         <Odometer bill={l1} />
         <PayBox bill={l1} stats={stats} />
       </div>
+      <Insights bill={bill} />
       <MoneyTape bill={l1} stats={stats} />
       <div className="grid-2">
         <Ledger title="Charges" lines={l1.charges} total={l1.total_charges}

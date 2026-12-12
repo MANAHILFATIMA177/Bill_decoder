@@ -33,6 +33,7 @@ export const api = {
     form.append("file", file);
     return request<Bill>("/bills", { method: "POST", body: form });
   },
+  addSamples: () => request<Bill[]>("/samples", { method: "POST" }),
   deleteBill: (id: string) => request<void>(`/bills/${id}`, { method: "DELETE" }),
   ask: (id: string, question: string) =>
     request<QA>(`/bills/${id}/questions`, {

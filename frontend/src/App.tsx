@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, api } from "./api";
 import { AskPanel } from "./components/AskPanel";
+import { Compare } from "./components/Compare";
 import { DropZone } from "./components/DropZone";
 import { Overview } from "./components/Overview";
+import { Processing } from "./components/Processing";
 import { RawData } from "./components/RawData";
+import { ShareBar } from "./components/ShareBar";
 import { Sidebar } from "./components/Sidebar";
 import { PROVIDER_NAMES, monthLabel } from "./format";
+import { useTheme } from "./theme";
 import type { Bill, BillSummary, DoneBill, Health, QA } from "./types";
 
 const ALLOWED = ["image/png", "image/jpeg", "image/webp"];
@@ -22,6 +26,8 @@ export default function App() {
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [comparing, setComparing] = useState(false);
+  const [theme, cycleTheme] = useTheme();
 
   const fail = (e: unknown) => setError(e instanceof ApiError || e instanceof Error ? e.message : "Something went wrong.");
 
@@ -29,6 +35,7 @@ export default function App() {
 
   const open = useCallback(async (id: string) => {
     setError(null);
+    setComparing(false);
     try { setBill(await api.getBill(id)); setTab("overview"); } catch (e) { fail(e); }
   }, []);
 
@@ -68,6 +75,17 @@ export default function App() {
     } catch (e) { fail(e); } finally { setBusy(false); }
   }
 
+  async function samples() {
+    setBusy(true);
+    setError(null);
+    try {
+      const added = await api.addSamples();
+      await refresh();
+      if (added[0]) { setBill(await api.getBill(added[0].id)); setTab("overview"); setComparing(false); }
+      else setError("The sample bills are already in your list.");
+    } catch (e) { fail(e); } finally { setBusy(false); }
+  }
+
   async function remove(id: string) {
     try {
       await api.deleteBill(id);
@@ -83,21 +101,20 @@ export default function App() {
   return (
     <div className="shell">
       <Sidebar bills={bills} selectedId={bill?.id ?? null} busy={busy} health={health}
-               onSelect={open} onNew={() => setBill(null)} onFile={upload} onDelete={remove} />
+               onSelect={open} onNew={() => { setBill(null); setComparing(false); }} onFile={upload} onDelete={remove}
+               onCompare={() => setComparing(true)} comparing={comparing} theme={theme} onTheme={cycleTheme} />
       <main>
         {health && !health.configured && (
           <p className="error" role="alert">The reading service is not available right now. {health.detail}</p>
         )}
         {error && <p className="error" role="alert">{error}</p>}
 
-        {!bill ? (
-          <DropZone busy={busy} onFile={upload} />
+        {comparing ? (
+          <Compare bills={bills} onOpen={open} />
+        ) : !bill ? (
+          <DropZone busy={busy} onFile={upload} onSamples={samples} canUpload={!!health?.configured && health.provider !== "demo"} />
         ) : bill.status === "processing" ? (
-          <section className="drop busy" role="status" aria-live="polite">
-            <h1>Reading your bill…</h1>
-            <p className="lede">The model reads the figures first, then the usage history. This usually takes 20 to 60 seconds. You can leave this page open or add another bill.</p>
-            <p className="muted">{bill.filename}</p>
-          </section>
+          <Processing filename={bill.filename} since={bill.created_at} />
         ) : !done ? (
           <section className="drop" role="alert">
             <h1>We could not read this bill</h1>
@@ -107,13 +124,13 @@ export default function App() {
         ) : (
           <>
             <header className="bill-head">
-              <h1>{title}</h1>
+              <div className="row-between"><h1>{title}</h1><ShareBar bill={done} title={title} /></div>
               <p className="muted">
                 {done.level1.tariff ? <>Tariff {done.level1.tariff}</> : "Tariff not printed"}
                 {done.level1.sanctioned_load_kw !== null && <>, sanctioned load {done.level1.sanctioned_load_kw} kW</>}
               </p>
             </header>
-            <div className="tabs" role="tablist">
+            <div className="tabs no-print" role="tablist">
               {TABS.map(([id, label]) => (
                 <button key={id} role="tab" id={`tab-${id}`} aria-selected={tab === id} aria-controls="panel"
                         className={tab === id ? "tab on" : "tab"} onClick={() => setTab(id)}>
