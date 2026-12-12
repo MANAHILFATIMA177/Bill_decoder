@@ -1,0 +1,12 @@
+{$DOMAIN} {
+	encode gzip zstd
+	request_body {
+		max_size 12MB
+	}
+	reverse_proxy app:8000 {
+		# analysis runs in the background, so requests are short; this only guards the question endpoint
+		transport http {
+			response_header_timeout 120s
+		}
+	}
+}

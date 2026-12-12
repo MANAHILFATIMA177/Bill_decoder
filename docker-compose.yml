@@ -1,0 +1,35 @@
+# Run the whole app:      docker compose up -d --build        ->  http://localhost:8000
+# With automatic HTTPS:   DOMAIN=bills.example.com docker compose --profile https up -d --build
+services:
+  app:
+    build:
+      context: .
+      args:
+        WITH_POSTGRES: "0"          # set to "1" if DATABASE_URL points at PostgreSQL
+    env_file: .env
+    environment:
+      APP_ENV: production
+    ports:
+      - "127.0.0.1:8000:8000"       # local only; the https profile below is the public entry point
+    volumes:
+      - bill-data:/data             # SQLite database (with bill images) lives here: back this up
+    restart: unless-stopped
+
+  caddy:                            # optional reverse proxy that gets and renews TLS certificates
+    profiles: ["https"]
+    image: caddy:2
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  bill-data:
+  caddy-data:
