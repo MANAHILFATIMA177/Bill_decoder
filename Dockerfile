@@ -24,6 +24,7 @@ RUN pip install -r requirements.txt \
 
 COPY backend/billdecoder ./billdecoder
 COPY backend/server ./server
+COPY backend/demo ./demo
 COPY --from=web /web/dist /app/frontend/dist
 
 USER app

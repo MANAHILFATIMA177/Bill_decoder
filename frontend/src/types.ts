@@ -41,6 +41,7 @@ export interface Stats {
   late_payment_extra?: number;
   tax_pct_of_current_bill?: number;
   has_negative_values?: boolean;
+  months_with_no_payment_recorded?: string[];
 }
 
 export interface QA { id: string; question: string; answer: string; created_at: string }

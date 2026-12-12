@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { monthLabel, money } from "../format";
 import type { BillingRow, Context, Stats } from "../types";
 
@@ -6,6 +7,7 @@ const W = 640, H = 230, PAD = { l: 38, r: 10, t: 14, b: 34 };
 export function UsageChart({ context, stats, currentMonth }:
   { context: Context; stats: Stats; currentMonth: string | null }) {
   const data = context.usage_history ?? [];
+  const [hot, setHot] = useState<number | null>(null);
   if (!data.length) {
     return (
       <section className="card">
@@ -30,6 +32,9 @@ export function UsageChart({ context, stats, currentMonth }:
       {stats.has_negative_values && (
         <p className="notice">Some months are below zero. This usually means solar export, so these are net units (imported minus exported).</p>
       )}
+      <p className="chart-read" aria-hidden="true">
+        {hot !== null ? <><strong>{monthLabel(data[hot].month)}</strong>: {data[hot].units} units</> : <span className="muted">Hover or tab to a bar to see its month.</span>}
+      </p>
       <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img"
            aria-label={`Units per month: ${data.map((d) => `${monthLabel(d.month)} ${d.units}`).join(", ")}`}>
         {[0, 0.5, 1].map((t) => {
@@ -47,7 +52,8 @@ export function UsageChart({ context, stats, currentMonth }:
           const isCur = d.month === cur;
           return (
             <g key={d.month}>
-              <rect x={x} y={top} width={bar} height={h} rx={3} className={isCur ? "bar now" : "bar"}>
+              <rect x={x} y={top} width={bar} height={h} rx={3} className={isCur ? "bar now" : "bar"} tabIndex={0}
+                    onMouseEnter={() => setHot(i)} onMouseLeave={() => setHot(null)} onFocus={() => setHot(i)} onBlur={() => setHot(null)}>
                 <title>{`${monthLabel(d.month)}: ${d.units} units`}</title>
               </rect>
               {data.length <= 14 && (

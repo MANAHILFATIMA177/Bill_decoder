@@ -26,6 +26,7 @@ from billdecoder.config import ConfigError, load_config
 from billdecoder.images import prepare_image
 from billdecoder.llm import LLM, LLMError
 from billdecoder.questions import QUESTIONS
+from billdecoder.demo_answers import DEMO_FALLBACK, answer as demo_answer
 from billdecoder.service import ask
 
 from . import db as dbm
@@ -34,7 +35,9 @@ from .schemas import AskRequest, BillSummary, Health
 from .security import RateLimiter, enforce_rate_limit, get_owner, security_headers
 from .settings import Settings
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
+DEMO_DIR = Path(__file__).resolve().parent.parent / "demo"
+SAMPLE_PREFIX = "Sample_"
 log = logging.getLogger("billdecoder.api")
 ALLOWED_TYPES = {"image/png", "image/jpeg", "image/webp"}
 CSV_HEADERS = {"level1": ["bill_id", "json"], "level2": ["bill_id", "question_id", "question", "answer"]}
@@ -137,6 +140,8 @@ def create_app(llm_factory: Callable[[], LLM] | None = None, settings: Settings 
             cfg = load_config()
             return Health(status="ok", configured=True, version=VERSION, provider=cfg.provider, model=cfg.model)
         except ConfigError as e:
+            if s.demo_mode:
+                return Health(status="ok", configured=True, version=VERSION, provider="demo", model="demo (no model)")
             return Health(status="ok", configured=False, version=VERSION, detail=str(e))
 
     @api.get("/questions")
@@ -151,7 +156,7 @@ def create_app(llm_factory: Callable[[], LLM] | None = None, settings: Settings 
             out.append(BillSummary(id=b.id, filename=b.filename, created_at=dbm._iso(b.created_at),
                                    status=b.status, error=b.error, provider=l1.get("provider"),
                                    bill_month=l1.get("bill_month"), current_bill=l1.get("current_bill"),
-                                   units_consumed=l1.get("units_consumed"), warnings=len(b.issues or [])))
+                                   units_consumed=l1.get("units_consumed"), warnings=sum(1 for i in (b.issues or []) if i.get("level") == "error" or i.get("code") != "readings")))
         return out
 
     @api.post("/bills", status_code=202)
@@ -190,6 +195,27 @@ def create_app(llm_factory: Callable[[], LLM] | None = None, settings: Settings 
                 return dbm.bill_dict(db.get(dbm.Bill, bill_id))
         return await run_in_threadpool(load)
 
+    @api.post("/samples")
+    def add_samples(owner: str = Depends(get_owner), db=Depends(db_session)):
+        """Add the bundled sample bills to this visitor's list. No model call, so it costs nothing."""
+        have = {b.filename for b in dbm.list_owned(db, owner)}
+        samples = json.loads((DEMO_DIR / "samples.json").read_text(encoding="utf-8"))
+        room = s.max_bills_per_owner - dbm.count_owned(db, owner)
+        added = []
+        for smp in samples:
+            if smp["filename"] in have:
+                continue
+            if room <= 0:
+                raise HTTPException(409, f"You can keep up to {s.max_bills_per_owner} bills. Delete one to add samples.")
+            bill = dbm.Bill(owner=owner, filename=smp["filename"], status="done", level1=smp["level1"],
+                            issues=smp["issues"], context=smp["context"], stats=smp["stats"])
+            bill.image = dbm.BillImage(data=(DEMO_DIR / "images" / smp["image"]).read_bytes())
+            db.add(bill)
+            room -= 1
+            added.append(bill)
+        db.commit()
+        return [dbm.bill_dict(b) for b in added]
+
     @api.get("/bills/{bill_id}")
     def get_bill(bill_id: str, owner: str = Depends(get_owner), db=Depends(db_session)):
         return dbm.bill_dict(need_bill(db, bill_id, owner))
@@ -209,15 +235,24 @@ def create_app(llm_factory: Callable[[], LLM] | None = None, settings: Settings 
     async def ask_question(bill_id: str, body: AskRequest, request: Request, owner: str = Depends(get_owner)):
         enforce_rate_limit(request, owner)
 
-        def read() -> tuple[bytes, dict, dict]:
+        def read() -> tuple[bytes, dict, dict, dict, str]:
             with sessions() as db:
                 b = need_bill(db, bill_id, owner)
                 if b.status != "done":
                     raise HTTPException(409, "This bill has not finished processing.")
-                return b.image.data, b.level1, b.context
-        image, level1, context = await run_in_threadpool(read)
+                return b.image.data, b.level1, b.context, b.stats or {}, b.filename
+        image, level1, context, stats, filename = await run_in_threadpool(read)
         try:
-            answer = await run_in_threadpool(ask, get_llm(), (image, "image/jpeg"), level1, context, body.question)
+            try:
+                llm = get_llm()
+            except ConfigError:
+                if not filename.startswith(SAMPLE_PREFIX):
+                    raise
+                llm = None  # sample bill and no model: answer the standard questions from the stored stats
+            if llm is None:
+                answer = demo_answer(body.question, level1, stats) or DEMO_FALLBACK
+            else:
+                answer = await run_in_threadpool(ask, llm, (image, "image/jpeg"), level1, context, body.question)
         except ConfigError as e:
             raise HTTPException(503, f"The reading service is not configured: {e}") from e
         except Exception as e:  # noqa: BLE001
