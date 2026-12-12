@@ -1,4 +1,4 @@
-"""Thin provider-agnostic wrapper (Anthropic / Google / OpenAI) with retries and JSON parsing."""
+"""Thin provider-agnostic wrapper (Anthropic / Google / OpenAI / Groq) with retries and JSON parsing."""
 import base64
 import json
 import logging
@@ -55,6 +55,10 @@ class LLM:
         elif p == "openai":
             import openai
             self._client = openai.OpenAI(api_key=cfg.api_key, timeout=cfg.timeout)
+        elif p == "groq":  # Groq speaks the OpenAI API, so the openai package is enough
+            import openai
+            self._client = openai.OpenAI(api_key=cfg.api_key, timeout=cfg.timeout,
+                                         base_url="https://api.groq.com/openai/v1")
         else:
             from google import genai
             from google.genai import types
@@ -119,15 +123,19 @@ class LLM:
                                              system=system,
                                              messages=[{"role": "user", "content": content}])
             return "".join(b.text for b in r.content if b.type == "text")
-        if p == "openai":
+        if p in ("openai", "groq"):
             content = [{"type": "text", "text": user}] + [
                 {"type": "image_url", "image_url": {
                     "url": f"data:{mt};base64,{base64.b64encode(d).decode()}"}} for d, mt in images]
             kwargs = {"response_format": {"type": "json_object"}} if json_output else {}
             if not m.startswith("gpt-5"):  # gpt-5 family only supports default temperature
                 kwargs["temperature"] = 0
+            max_tokens = 8000
+            if p == "groq":  # free tier allows 8K tokens/min: no reasoning, smaller reply budget
+                kwargs["reasoning_effort"] = "none"
+                max_tokens = 3000
             r = self._client.chat.completions.create(
-                model=m, max_completion_tokens=8000, **kwargs,
+                model=m, max_completion_tokens=max_tokens, **kwargs,
                 messages=[{"role": "system", "content": system},
                           {"role": "user", "content": content}])
             return r.choices[0].message.content or ""

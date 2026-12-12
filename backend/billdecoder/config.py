@@ -7,6 +7,7 @@ ALLOWED_MODELS = {
     "anthropic": {"claude-haiku-4-5"},
     "google": {"gemini-3.5-flash-lite", "gemini-3.1-flash-lite"},
     "openai": {"gpt-4.1-mini", "gpt-5-mini"},
+    "groq": {"qwen/qwen3.8-27b"},
 }
 
 
